@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AI導入実績 | 佐藤渡</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #06C755;
+    --green-glow: rgba(6,199,85,0.2);
+    --black: #080808;
+    --card: #141414;
+    --border: #222;
+    --white: #fff;
+    --accent: #FFD700;
+    --gray: #888;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(6,199,85,0.07) 0%, transparent 70%);
+    pointer-events:none;
+  }
+
+  .wrap { max-width: 480px; margin: 0 auto; padding-bottom: 60px; position:relative; z-index:1; }
+
+  /* HERO */
+  .hero {
+    padding: 44px 24px 36px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(6,199,85,0.1);
+    border: 1px solid rgba(6,199,85,0.3);
+    border-radius: 20px;
+    padding: 5px 16px;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .hero h1 em { color: var(--green); font-style: normal; }
+  .hero p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.7;
+  }
+
+  /* SUMMARY STRIP */
+  .summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .sum-item {
+    padding: 20px 12px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .sum-item:last-child { border-right: none; }
+  .sum-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .sum-num span { font-size: 14px; color: #666; }
+  .sum-label { font-size: 10px; color: #666; line-height: 1.4; }
+
+  /* CASES */
+  .cases { padding: 32px 20px; display: flex; flex-direction: column; gap: 20px; }
+
+  .case-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    animation: fadeUp 0.5s ease both;
+  }
+  .case-card:nth-child(1){ animation-delay: 0.05s; }
+  .case-card:nth-child(2){ animation-delay: 0.15s; }
+  .case-card:nth-child(3){ animation-delay: 0.25s; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .case-card:hover { border-color: rgba(6,199,85,0.4); }
+
+  .case-header {
+    padding: 18px 20px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .case-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(6,199,85,0.1);
+    border: 1px solid rgba(6,199,85,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .case-meta { flex: 1; }
+  .case-tag {
+    display: inline-block;
+    background: rgba(6,199,85,0.12);
+    color: var(--green);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+  .case-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  /* BEFORE AFTER */
+  .ba {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1fr 32px 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .ba-box {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .ba-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ba-box.before .ba-label { color: #555; }
+  .ba-box.after  .ba-label { color: var(--green); }
+  .ba-time {
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .ba-box.before .ba-time { color: #555; }
+  .ba-box.after  .ba-time { color: var(--white); }
+  .ba-unit { font-size: 11px; color: #666; margin-top: 3px; }
+  .ba-arrow {
+    text-align: center;
+    font-size: 18px;
+    color: var(--green);
+  }
+
+  /* REDUCTION BADGE */
+  .reduction {
+    margin: 0 20px 18px;
+    background: linear-gradient(135deg, rgba(6,199,85,0.12), rgba(6,199,85,0.05));
+    border: 1px solid rgba(6,199,85,0.25);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .reduction-left { font-size: 12px; color: #888; }
+  .reduction-left strong { color: white; display: block; font-size: 13px; margin-bottom: 2px; }
+  .reduction-pct {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+  }
+  .reduction-pct span { font-size: 14px; }
+
+  /* TOOL TAGS */
+  .tools {
+    padding: 0 20px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tool-tag {
+    background: #1e1e1e;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #888;
+  }
+
+  /* NOTE */
+  .note-section {
+    margin: 0 20px;
+    padding: 24px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-align: center;
+  }
+  .note-section p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .note-section p strong { color: #888; }
+
+  /* CTA */
+  .cta-section { padding: 32px 20px 0; }
+  .btn-cta {
+    display: block;
+    width: 100%;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 12px 32px rgba(6,199,85,0.3);
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(6,199,85,0.45); }
+  .btn-sub {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: #555;
+    border: 1px solid #222;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 13px;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-sub:hover { color: #888; border-color: #333; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: #333;
+    margin-top: 24px;
+    line-height: 1.7;
+    padding: 0 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">📊 自社検証データ</div>
+    <h1>AIで<em>「作業時間」</em>は<br>ここまで変わった</h1>
+    <p>すべて佐藤渡が自社で実際に検証した<br>リアルな数字です</p>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="sum-item">
+      <div class="sum-num">3<span>件</span></div>
+      <div class="sum-label">検証済み<br>業務</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">83<span>%</span></div>
+      <div class="sum-label">平均<br>削減率</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">月<span>約</span></div>
+      <div class="sum-num" style="font-size:20px;">60h</div>
+      <div class="sum-label">削減<br>効果</div>
+    </div>
+  </div>
+
+  <!-- CASES -->
+  <div class="cases">
+
+    <!-- CASE 1 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-icon">📊</div>
+        <div class="case-meta">
+          <div class="case-tag">GAS 自動化</div>
+          <div class="case-title">売上資料の<br>一覧表自動生成</div>
+        </div>
+      </div>
+      <div class="ba">
+        <div class="ba-box before">
+          <div class="ba-label">Before</div>
+          <div class="ba-time">30</div>
+          <div class="ba-unit">分 / 回</div>
+        </div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box after">
+          <div class="ba-label">After</div>
+          <div class="ba-time">5</div>
+          <div class="ba-unit">分 / 回</div>
+        </div>
+      </div>
+      <div class="reduction">
+        <div class="reduction-left">
+          <strong>作業時間を83%削減</strong>
+          手作業でのデータ転記・集計をGASで完全自動化
+        </div>
+        <div class="reduction-pct">83<span>%</span></div>
+      </div>
+      <div class="tools">
+        <span class="tool-tag">Google Apps Script</span>
+        <span class="tool-tag">スプレッドシート</span>
+        <span class="tool-tag">自動集計</span>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-icon">📋</div>
+        <div class="case-meta">
+          <div class="case-tag">AI 生成</div>
+          <div class="case-title">会議資料の<br>自動作成</div>
+        </div>
+      </div>
+      <div class="ba">
+        <div class="ba-box before">
+          <div class="ba-label">Before</div>
+          <div class="ba-time">4h</div>
+          <div class="ba-unit">/ 回</div>
+        </div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box after">
+          <div class="ba-label">After</div>
+          <div class="ba-time">30</div>
+          <div class="ba-unit">分 / 回</div>
+        </div>
+      </div>
+      <div class="reduction">
+        <div class="reduction-left">
+          <strong>作業時間を87%削減</strong>
+          AIが構成・文章・デザインを一括生成。確認するだけ
+        </div>
+        <div class="reduction-pct">87<span>%</span></div>
+      </div>
+      <div class="tools">
+        <span class="tool-tag">ChatGPT</span>
+        <span class="tool-tag">NotebookLM</span>
+        <span class="tool-tag">パワポ自動化</span>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-icon">🖥️</div>
+        <div class="case-meta">
+          <div class="case-tag">AI × LP制作</div>
+          <div class="case-title">ランディングページ<br>制作</div>
+        </div>
+      </div>
+      <div class="ba">
+        <div class="ba-box before">
+          <div class="ba-label">Before</div>
+          <div class="ba-time">7日</div>
+          <div class="ba-unit">/ 件</div>
+        </div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box after">
+          <div class="ba-label">After</div>
+          <div class="ba-time">1日</div>
+          <div class="ba-unit">/ 件</div>
+        </div>
+      </div>
+      <div class="reduction">
+        <div class="reduction-left">
+          <strong>制作期間を80%短縮</strong>
+          構成・コピー・コーディングをAIで並列処理
+        </div>
+        <div class="reduction-pct">80<span>%</span></div>
+      </div>
+      <div class="tools">
+        <span class="tool-tag">Claude</span>
+        <span class="tool-tag">Adobe Firefly</span>
+        <span class="tool-tag">Krea AI</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NOTE -->
+  <div class="note-section">
+    <p>
+      上記はすべて<strong>佐藤渡が自社業務で実際に検証した数値</strong>です。<br>
+      業務内容・環境により効果は異なりますが、<br>
+      同様の自動化をあなたの会社に合わせて設計します。
+    </p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <a href="https://line.me/R/ti/p/@your-line-id" class="btn-cta">
+      📩 自社に導入できるか相談する（無料）
+    </a>
+    <a href="ai-shindan.html" class="btn-sub">
+      🤖 AI削減診断で自社の数字を計算する
+    </a>
+  </div>
+
+  <div class="footer-note">
+    ※ 本ページの数値は自社検証によるものです<br>
+    佐藤渡 | AI自動化・業務効率化サポート
+  </div>
+
+</div>
+</body>
+</html>
